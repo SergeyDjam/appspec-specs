@@ -5,6 +5,8 @@
 [package]
 name        = "vscodium"
 version     = "1.143.17232"
+release     = "2"
+epoch       = 0
 description = "VSCodium — free/libre VS Code binary"
 
 # -----------------------------------------------------------------------------
@@ -43,6 +45,13 @@ extra = [
     "libegl1",
     "libgles2",
     "libcanberra-gtk3-module",
+
+    # --- сеть / сертификаты ---
+    "ca-certificates",
+    "wget",
+    "curl",
+    "openssl",
+    "diffutils",
 ]
 
 # [build.collect] в режиме "full" не используется — оставлено для совместимости.
@@ -65,8 +74,8 @@ GTK_USE_PORTAL                     = "0"
 # runtime — плоские поля сначала
 # -----------------------------------------------------------------------------
 [runtime]
-sif_file   = "vscodium.sif"
-image_name = "vscodium:%{version}"
+sif_file   = "%{name}-%{version}.sif"
+image_name = "%{name}:%{version}"
 template   = "default"
 
 state_dirs      = ["home", "log"]
@@ -166,7 +175,7 @@ CONFIG_DIR = "$HOME/vscodium_config"
 scope         = "user"
 launcher_name = "codium-container"
 desktop       = true
-icon          = "icons/vscodium.png"
+icon          = "icons/vscodium.svg"
 categories    = ["Development", "TextEditor", "IDE"]
 mime_types    = [
     "text/plain",
